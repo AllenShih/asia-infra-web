@@ -38,12 +38,14 @@ const translations = {
     Operations: "營運",
     "Financing & Investment": "融資與投資",
     "Grid & Interconnection": "電網與併網",
+    "Contracts & Supply Chain": "合約與供應鏈",
     Technology: "科技"
   },
   country: {
     Australia: "澳洲",
     China: "中國",
     Indonesia: "印尼",
+    Japan: "日本",
     Malaysia: "馬來西亞",
     Taiwan: "台灣",
     Thailand: "泰國"
