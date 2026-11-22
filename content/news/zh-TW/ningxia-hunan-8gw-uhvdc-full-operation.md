@@ -1,6 +1,8 @@
 ---
 article_id: ART-20261017-0004
-event_id: EVT-20250820-0001
+event_id: EV-CN-GRID-003-001
+research_event_ids:
+  - EVT-20250820-0001
 locale: zh-TW
 canonical_locale: en
 title: "寧夏至湖南 8 GW 特高壓直流工程全面投運"
@@ -12,10 +14,12 @@ sector: Grid & Transmission
 news_topic: Grid & Interconnection
 countries:
   - China
-project_ids: []
-company_ids: []
+project_ids:
+  - CN-GRID-003
+company_ids:
+  - COMP-021
 published_at: 2026-10-18T12:45:24+08:00
-updated_at: 2026-10-18T12:45:24+08:00
+updated_at: 2026-11-22T16:47:02+08:00
 status: published
 source_urls:
   - https://xbj.nea.gov.cn/dtyw/hyxx/202508/t20250821_286026.html

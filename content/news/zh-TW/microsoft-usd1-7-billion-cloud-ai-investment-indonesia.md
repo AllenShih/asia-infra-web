@@ -1,6 +1,8 @@
 ---
 article_id: ART-20261017-0002
-event_id: EVT-20240430-0001
+event_id: EV-COMP-048-001
+research_event_ids:
+  - EVT-20240430-0001
 locale: zh-TW
 canonical_locale: en
 title: "微軟宣布在印尼投資 17 億美元發展雲端與 AI"
@@ -12,10 +14,12 @@ sector: Data Center
 news_topic: Financing & Investment
 countries:
   - Indonesia
-project_ids: []
-company_ids: []
+project_ids:
+  - ID-DC-001
+company_ids:
+  - COMP-048
 published_at: 2026-10-18T12:45:24+08:00
-updated_at: 2026-10-18T12:45:24+08:00
+updated_at: 2026-11-22T16:47:02+08:00
 status: published
 source_urls:
   - https://news.microsoft.com/source/asia/2024/04/30/microsoft-announces-us1-7-billion-investment-to-advance-indonesias-cloud-and-ai-ambitions/

@@ -1,6 +1,8 @@
 ---
 article_id: ART-20261025-0001
-event_id: EVT-20261018-0002
+event_id: EV-AU-BESS-001-001
+research_event_ids:
+  - EVT-20261018-0002
 locale: zh-TW
 canonical_locale: en
 title: "Atmos Renewables 完成昆士蘭州 400 MW Teebar BESS 融資"
@@ -17,7 +19,7 @@ project_ids:
 company_ids:
   - COMP-043
 published_at: 2026-10-25T16:04:57+08:00
-updated_at: 2026-10-25T16:04:57+08:00
+updated_at: 2026-11-22T16:47:02+08:00
 status: published
 source_urls:
   - https://atmosrenewables.com.au/atmos-renewables-takes-1-gw-of-capacity-investment-scheme-projects-through-financial-close/

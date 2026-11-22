@@ -1,6 +1,8 @@
 ---
 article_id: ART-20261025-0003
-event_id: EVT-20261018-0001
+event_id: EV-JP-BESS-002-001
+research_event_ids:
+  - EVT-20261018-0001
 locale: en
 canonical_locale: en
 title: "Trina Storage selected to supply 196 MWh system for AEJ Nozu BESS in Japan"
@@ -18,7 +20,7 @@ company_ids:
   - COMP-041
   - COMP-042
 published_at: 2026-10-25T16:04:57+08:00
-updated_at: 2026-10-25T16:04:57+08:00
+updated_at: 2026-11-22T16:47:02+08:00
 status: published
 source_urls:
   - https://www.trinasolar.com/en-apac/newsroom202610141345/

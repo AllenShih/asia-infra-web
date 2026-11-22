@@ -1,6 +1,8 @@
 ---
 article_id: ART-20261017-0005
-event_id: EVT-20250805-0001
+event_id: EV-AU-BESS-002-001
+research_event_ids:
+  - EVT-20250805-0001
 locale: en
 canonical_locale: en
 title: "Waratah Super Battery begins partial operation with 350 MW online"
@@ -12,10 +14,14 @@ sector: BESS
 news_topic: Operations
 countries:
   - Australia
-project_ids: []
-company_ids: []
+project_ids:
+  - AU-BESS-002
+company_ids:
+  - COMP-055
+  - COMP-056
+  - COMP-057
 published_at: 2026-10-18T12:45:24+08:00
-updated_at: 2026-10-18T12:45:24+08:00
+updated_at: 2026-11-22T16:47:02+08:00
 status: published
 source_urls:
   - https://www.energyco.nsw.gov.au/news/waratah-super-battery-project-interim-operation

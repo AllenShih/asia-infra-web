@@ -1,6 +1,8 @@
 ---
 article_id: ART-20261017-0006
-event_id: EVT-20250821-0001
+event_id: EV-TW-OWF-006-001
+research_event_ids:
+  - EVT-20250821-0001
 locale: zh-TW
 canonical_locale: en
 title: "雲林離岸風場以 640 MW 容量進入全面商業運轉"
@@ -12,10 +14,17 @@ sector: Offshore Wind
 news_topic: Operations
 countries:
   - Taiwan
-project_ids: []
-company_ids: []
+project_ids:
+  - TW-OWF-006
+company_ids:
+  - COMP-058
+  - COMP-059
+  - COMP-060
+  - COMP-061
+  - COMP-062
+  - COMP-003
 published_at: 2026-10-18T12:45:24+08:00
-updated_at: 2026-10-18T12:45:24+08:00
+updated_at: 2026-11-22T16:47:02+08:00
 status: published
 source_urls:
   - https://www.yunlin-offshore.com/en/newsroom__article/9afB549C45bF

@@ -1,6 +1,8 @@
 ---
 article_id: ART-20261017-0003
-event_id: EVT-20250107-0001
+event_id: EV-TH-DC-001-001
+research_event_ids:
+  - EVT-20250107-0001
 locale: zh-TW
 canonical_locale: en
 title: "AWS 啟用泰國雲端區域，設置三個可用區"
@@ -12,10 +14,12 @@ sector: Data Center
 news_topic: Operations
 countries:
   - Thailand
-project_ids: []
-company_ids: []
+project_ids:
+  - TH-DC-001
+company_ids:
+  - COMP-054
 published_at: 2026-10-18T12:45:24+08:00
-updated_at: 2026-10-18T12:45:24+08:00
+updated_at: 2026-11-22T16:47:02+08:00
 status: published
 source_urls:
   - https://press.aboutamazon.com/2025/1/aws-launches-infrastructure-region-in-thailand

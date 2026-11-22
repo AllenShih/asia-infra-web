@@ -1,6 +1,8 @@
 ---
 article_id: ART-20261025-0002
-event_id: EVT-20261018-0004
+event_id: EV-AU-GRID-001-001
+research_event_ids:
+  - EVT-20261018-0004
 locale: en
 canonical_locale: en
 title: "VicGrid selects ACCIONA for development phase of 2 GW Gippsland transmission project"
@@ -18,7 +20,7 @@ company_ids:
   - COMP-046
   - COMP-049
 published_at: 2026-10-25T16:04:57+08:00
-updated_at: 2026-10-25T16:04:57+08:00
+updated_at: 2026-11-22T16:47:02+08:00
 status: published
 source_urls:
   - https://www.vicgrid.com.au/about/news/news-stories/development-partner-announced-for-gippsland-offshore-wind

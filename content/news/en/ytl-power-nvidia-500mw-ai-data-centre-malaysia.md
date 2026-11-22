@@ -1,6 +1,8 @@
 ---
 article_id: ART-20261017-0001
-event_id: EVT-20231208-0001
+event_id: EV-MY-DC-004-001
+research_event_ids:
+  - EVT-20231208-0001
 locale: en
 canonical_locale: en
 title: "YTL Power and NVIDIA announce 500 MW AI data centre collaboration in Malaysia"
@@ -9,13 +11,17 @@ event_date: 2023-12-08
 event_category: Announcement
 primary_source: YTL Power International
 published_at: 2026-10-17T15:32:20+08:00
-updated_at: 2026-10-17T15:32:20+08:00
+updated_at: 2026-11-22T16:47:02+08:00
 sector: Data Center
 news_topic: Technology
 countries:
   - Malaysia
-project_ids: []
-company_ids: []
+project_ids:
+  - MY-DC-004
+company_ids:
+  - COMP-050
+  - COMP-051
+  - COMP-052
 source_urls:
   - https://www.ytlpowerinternational.com/press-releases/ytl-to-advance-ai-development-in-malaysia-in-collaboration-with-nvidia/
 status: published

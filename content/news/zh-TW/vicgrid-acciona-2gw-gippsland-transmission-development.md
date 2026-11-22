@@ -1,6 +1,8 @@
 ---
 article_id: ART-20261025-0002
-event_id: EVT-20261018-0004
+event_id: EV-AU-GRID-001-001
+research_event_ids:
+  - EVT-20261018-0004
 locale: zh-TW
 canonical_locale: en
 title: "VicGrid 選定 ACCIONA 參與 2 GW Gippsland 輸電專案開發階段"
@@ -18,7 +20,7 @@ company_ids:
   - COMP-046
   - COMP-049
 published_at: 2026-10-25T16:04:57+08:00
-updated_at: 2026-10-25T16:04:57+08:00
+updated_at: 2026-11-22T16:47:02+08:00
 status: published
 source_urls:
   - https://www.vicgrid.com.au/about/news/news-stories/development-partner-announced-for-gippsland-offshore-wind
