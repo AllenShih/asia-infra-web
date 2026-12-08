@@ -36,6 +36,7 @@ export const sectorConfig = {
 const translations = {
   topic: {
     Operations: "營運",
+    "Project Development": "專案開發",
     "Financing & Investment": "融資與投資",
     "Grid & Interconnection": "電網與併網",
     "Contracts & Supply Chain": "合約與供應鏈",

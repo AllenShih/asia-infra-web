@@ -21,11 +21,11 @@ const byLocale = articles.reduce((groups, article) => {
 
 function shell({ locale, title, description, canonical, alternates, assetPrefix, body, article }) {
   const language = locale === "en" ? "en" : "zh-Hant-TW";
+  const image = article && article.illustrative_image !== false && sectorConfig[article.sector].image;
   const openGraph = article ? `
   <meta property="og:title" content="${escapeHtml(article.title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
-  <meta property="og:type" content="article">
-  <meta property="og:image" content="${SITE_URL}/assets/${sectorConfig[article.sector].image}">
+  <meta property="og:type" content="article">${image ? `\n  <meta property="og:image" content="${SITE_URL}/assets/${image}">` : ""}
   <meta property="article:published_time" content="${escapeHtml(article.published_at)}">
   <meta property="article:modified_time" content="${escapeHtml(article.updated_at)}">` : "";
   return `<!doctype html>
@@ -86,10 +86,14 @@ function articlePage(article) {
   const url = `${SITE_URL}/news/${article.locale}/${article.slug}/`;
   const pair = pairs.get(article.event_id);
   const alternate = (locale) => `${SITE_URL}/news/${locale}/${pair[locale].slug}/`;
+  const heading = `<p class="eyebrow">${escapeHtml(topic)} · ${escapeHtml(country)} · ${escapeHtml(date)}</p><h1 id="article-title">${escapeHtml(article.title)}</h1>`;
+  const articleHeading = article.illustrative_image === false
+    ? `<section class="article-heading" aria-labelledby="article-title"><div class="section-inner">${heading}</div></section>`
+    : `<section class="hero article-hero" style="background-image: url('../../../assets/${config.image}')" aria-labelledby="article-title"><div class="hero-content">${heading}</div><span class="image-label">${zh ? "示意圖" : "Illustrative image"}</span></section>`;
   const body = `  <a class="skip-link" href="#article">${zh ? "前往文章" : "Skip to article"}</a>
   ${header(article.locale, "../../../", article.slug)}
   <main>
-    <section class="hero article-hero" style="background-image: url('../../../assets/${config.image}')" aria-labelledby="article-title"><div class="hero-content"><p class="eyebrow">${escapeHtml(topic)} · ${escapeHtml(country)} · ${escapeHtml(date)}</p><h1 id="article-title">${escapeHtml(article.title)}</h1></div><span class="image-label">${zh ? "示意圖" : "Illustrative image"}</span></section>
+    ${articleHeading}
     <section class="article-page" id="article"><div class="article-inner">
       <article class="article-body"><a class="back-link" href="../../../${zh ? "zh-TW/" : ""}#latest">${zh ? "← 最新報導" : "← Latest coverage"}</a>${renderMarkdown(article.content)}</article>
       <aside class="article-aside" aria-label="${zh ? "文章紀錄" : "Article record"}"><h2>${zh ? "已驗證紀錄" : "Verified record"}</h2><dl><dt>Article ID</dt><dd>${escapeHtml(article.article_id)}</dd><dt>Event ID</dt><dd>${escapeHtml(article.event_id)}</dd><dt>${zh ? "主題" : "Topic"}</dt><dd>${escapeHtml(topic)}</dd><dt>${zh ? "產業" : "Sector"}</dt><dd>${escapeHtml(config.labels[article.locale])}</dd><dt>${zh ? "主要來源" : "Primary source"}</dt><dd>${escapeHtml(article.primary_source)}</dd></dl></aside>
@@ -112,8 +116,9 @@ function articleCard(article, prefix) {
   const config = sectorConfig[article.sector];
   const country = localize(article.countries[0], "country", article.locale);
   const topic = localize(article.news_topic, "topic", article.locale);
-  return `<article class="article-card" data-sector="${config.key}">
-    <img src="${prefix}assets/${config.image}" alt="${escapeHtml(config.alt[article.locale])}" width="960" height="540">
+  const image = article.illustrative_image !== false;
+  return `<article class="article-card${image ? "" : " article-card--text"}" data-sector="${config.key}">${image ? `
+    <img src="${prefix}assets/${config.image}" alt="${escapeHtml(config.alt[article.locale])}" width="960" height="540">` : ""}
     <div><div class="article-meta"><span class="topic">${escapeHtml(topic)}</span><span>${escapeHtml(country)}</span><time datetime="${article.event_date}">${escapeHtml(formatDate(article.event_date, article.locale))}</time></div><h3><a href="${prefix}news/${article.locale}/${article.slug}/">${escapeHtml(article.title)}</a></h3><p>${escapeHtml(article.summary)}</p></div>
   </article>`;
 }
@@ -122,10 +127,8 @@ function homepage(locale) {
   const zh = locale === "zh-TW";
   const prefix = zh ? "../" : "";
   const sorted = byLocale[locale].toSorted((a, b) => b.event_date.localeCompare(a.event_date));
-  const lead = sorted[0];
-  const config = sectorConfig[lead.sector];
-  const topic = localize(lead.news_topic, "topic", locale);
-  const country = localize(lead.countries[0], "country", locale);
+  const lead = sorted.find((article) => article.illustrative_image !== false);
+  const config = lead && sectorConfig[lead.sector];
   const sources = new Set(sorted.flatMap((article) => article.source_urls)).size;
   const labels = Object.values(sectorConfig).map((item) => item.labels[locale]);
   const filterLabels = zh ? ["全部", ...labels] : ["All", ...labels];
@@ -133,12 +136,12 @@ function homepage(locale) {
   const body = `  <a class="skip-link" href="#latest">${zh ? "前往最新報導" : "Skip to latest coverage"}</a>
   ${header(locale, prefix)}
   <main>
-    <section class="hero" style="background-image: url('${prefix}assets/${config.image}')" aria-labelledby="lead-title"><div class="hero-content">
-      <p class="eyebrow">${escapeHtml(topic)} · ${escapeHtml(country)} · ${escapeHtml(formatDate(lead.event_date, locale))}</p>
+    ${lead ? `<section class="hero" style="background-image: url('${prefix}assets/${config.image}')" aria-labelledby="lead-title"><div class="hero-content">
+      <p class="eyebrow">${escapeHtml(localize(lead.news_topic, "topic", locale))} · ${escapeHtml(localize(lead.countries[0], "country", locale))} · ${escapeHtml(formatDate(lead.event_date, locale))}</p>
       <h1 id="lead-title">${escapeHtml(lead.title)}</h1>
       <p class="hero-dek">${escapeHtml(lead.summary)}</p>
       <a class="hero-link" href="${prefix}news/${locale}/${lead.slug}/">${zh ? "閱讀已驗證事件" : "Read verified event"}</a>
-    </div><span class="image-label">${zh ? "示意圖" : "Illustrative image"}</span></section>
+    </div><span class="image-label">${zh ? "示意圖" : "Illustrative image"}</span></section>` : ""}
     <section class="coverage-strip" aria-label="${zh ? "資料範圍" : "Coverage scope"}"><div class="section-inner"><span class="coverage-label">${zh ? "基礎建設資料庫" : "Coverage database"}</span><div class="coverage-list">${labels.map((label) => `<span>${escapeHtml(label)}</span>`).join("")}</div></div></section>
     <section class="news-section" id="latest"><div class="section-inner">
       <div class="section-heading"><h2>${zh ? "最新已驗證報導" : "Latest verified coverage"}</h2><p>${zh ? "以事件為核心的報導，連結來源紀錄、固定識別碼與受控編輯流程。" : "Event-led reporting tied to source records, stable identifiers and a controlled editorial workflow."}</p></div>

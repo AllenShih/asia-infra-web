@@ -14,6 +14,7 @@ for (const article of articles) {
   }
   if (!LOCALES.includes(article.locale)) errors.push(`${article.sourcePath}: unsupported locale ${article.locale}`);
   if (!["draft", "published"].includes(article.status)) errors.push(`${article.sourcePath}: unsupported status ${article.status}`);
+  if (article.illustrative_image !== undefined && typeof article.illustrative_image !== "boolean") errors.push(`${article.sourcePath}: illustrative_image must be a boolean`);
   if (!sectorConfig[article.sector]) errors.push(`${article.sourcePath}: unsupported sector ${article.sector}`);
   if (!/^ART-\d{8}-\d{4}$/.test(article.article_id ?? "")) errors.push(`${article.sourcePath}: invalid article_id`);
   if (!/^EV-(?:[A-Z]{2}-[A-Z0-9]+-\d{3}|COMP-\d{3})-\d{3}$/.test(article.event_id ?? "")) errors.push(`${article.sourcePath}: invalid canonical event_id`);
@@ -37,7 +38,7 @@ for (const article of articles) {
 for (const [eventId, pair] of pairs) {
   for (const locale of LOCALES) if (!pair[locale]) errors.push(`${eventId}: missing ${locale} translation`);
   if (!pair.en || !pair["zh-TW"]) continue;
-  for (const field of ["article_id", "event_id", "slug", "event_date", "sector", "status"]) {
+  for (const field of ["article_id", "event_id", "slug", "event_date", "sector", "status", "illustrative_image"]) {
     if (String(pair.en[field]) !== String(pair["zh-TW"][field])) errors.push(`${eventId}: ${field} differs between locales`);
   }
   for (const field of ["research_event_ids", "project_ids", "company_ids", "source_urls"]) {
@@ -76,7 +77,7 @@ for (const file of publicFiles.filter((item) => item.endsWith(".html"))) {
 for (const article of articles.filter((item) => item.status === "published")) {
   const html = path.join(ROOT, "news", article.locale, article.slug, "index.html");
   try { await fs.access(html); } catch { errors.push(`${article.sourcePath}: generated page is missing`); }
-  const image = sectorConfig[article.sector]?.image;
+  const image = article.illustrative_image !== false && sectorConfig[article.sector]?.image;
   if (image) try { await fs.access(path.join(ROOT, "assets", image)); } catch { errors.push(`${article.sourcePath}: hero image ${image} is missing`); }
 }
 
