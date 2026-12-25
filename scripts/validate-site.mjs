@@ -81,7 +81,7 @@ for (const article of articles.filter((item) => item.status === "published")) {
   if (image) try { await fs.access(path.join(ROOT, "assets", image)); } catch { errors.push(`${article.sourcePath}: hero image ${image} is missing`); }
 }
 
-for (const file of ["index.html", "zh-TW/index.html", "feed.xml", "sitemap.xml", "robots.txt"]) {
+for (const file of ["index.html", "zh-TW/index.html", "about/index.html", "zh-TW/about/index.html", "feed.xml", "sitemap.xml", "robots.txt"]) {
   try { await fs.access(path.join(ROOT, file)); } catch { errors.push(`${file}: required generated file is missing`); }
 }
 
