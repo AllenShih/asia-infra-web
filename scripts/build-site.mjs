@@ -19,6 +19,10 @@ const byLocale = articles.reduce((groups, article) => {
   return groups;
 }, {});
 
+function bindUnits(text) {
+  return String(text ?? "").replace(/(\d)\s+(GW|MW|MWh|kV)\b/g, "$1\u00A0$2");
+}
+
 function shell({ locale, title, description, canonical, alternates, assetPrefix, body, article }) {
   const language = locale === "en" ? "en" : "zh-Hant-TW";
   const image = article && article.illustrative_image !== false && sectorConfig[article.sector].image;
@@ -78,18 +82,14 @@ function footer(locale, assetPrefix) {
   const zh = locale === "zh-TW";
   const aboutHref = `${assetPrefix}${zh ? "zh-TW/" : ""}about/`;
   const feedHref = `${assetPrefix}feed.xml`;
-  return `<footer class="site-footer"><div class="footer-inner"><p class="footer-brand"><strong>InfraGraph Asia</strong><span>·</span><span>${zh ? "亞太基礎建設情報資料庫" : "APAC infrastructure intelligence database"}</span></p><p class="footer-links"><a href="${aboutHref}">${zh ? "關於與方法論" : "About &amp; Methodology"}</a><span aria-hidden="true">·</span><a href="${feedHref}">RSS</a><span aria-hidden="true">·</span><span>${zh ? "資料中心 · 電網與 HVDC · BESS · 離岸風電" : "Data Center · Grid &amp; HVDC · BESS · Offshore Wind"}</span></p></div></footer>`;
-}
-
-function bindUnits(text) {
-  return String(text ?? "").replace(/(\d)\s+(GW|MW|MWh|kV)\b/g, "$1\u00A0$2");
+  return `<footer class="site-footer"><div class="footer-inner"><p class="footer-brand"><strong>InfraGraph Asia</strong><span aria-hidden="true">·</span><span>${zh ? "亞太基礎建設情報資料庫" : "APAC infrastructure intelligence database"}</span></p><p class="footer-links"><a href="${aboutHref}">${zh ? "關於與方法論" : "About &amp; Methodology"}</a><span aria-hidden="true">·</span><a href="${feedHref}">RSS</a><span aria-hidden="true">·</span><span>${zh ? "資料中心 · 電網與 HVDC · BESS · 離岸風電" : "Data Center · Grid &amp; HVDC · BESS · Offshore Wind"}</span></p></div></footer>`;
 }
 
 function renderMarkdown(content) {
   const withoutTitle = content.replace(/^\s*#\s+.*(?:\r?\n)+/, "");
   return marked
     .parse(withoutTitle)
-    .replace(/<h2>(Sources|來源)<\/h2>/, '<h2 id="sources">$1</h2>')
+    .replace(/<h2>(Sources?|來源)<\/h2>/, '<h2 id="sources">$1</h2>')
     .replace(/<a href="(https?:\/\/[^"]+)"/g, '<a rel="noopener noreferrer" target="_blank" href="$1"');
 }
 
@@ -103,7 +103,7 @@ function articlePage(article) {
   const pair = pairs.get(article.event_id);
   const alternate = (locale) => `${SITE_URL}/news/${locale}/${pair[locale].slug}/`;
   const sourceCount = article.source_urls.length;
-  const heading = `<p class="eyebrow"><span class="eyebrow-sector">${escapeHtml(config.labels[article.locale])}</span><span aria-hidden="true">·</span><span>${escapeHtml(topic)}</span><span aria-hidden="true">·</span><span>${escapeHtml(country)}</span><span aria-hidden="true">·</span><time datetime="${article.event_date}">${escapeHtml(date)}</time></p><h1 id="article-title">${escapeHtml(bindUnits(article.title))}</h1>`;
+  const heading = `<p class="eyebrow"><span class="eyebrow-sector">${escapeHtml(config.labels[article.locale])}</span><span class="eyebrow-item">${escapeHtml(topic)}</span><span class="eyebrow-item">${escapeHtml(country)}</span><time class="eyebrow-item" datetime="${article.event_date}">${escapeHtml(date)}</time></p><h1 id="article-title">${escapeHtml(bindUnits(article.title))}</h1>`;
   const articleHeading = article.illustrative_image === false
     ? `<section class="article-heading" aria-labelledby="article-title"><div class="section-inner">${heading}</div></section>`
     : `<section class="hero article-hero" style="background-image: url('../../../assets/${config.image}')" aria-labelledby="article-title"><div class="hero-content">${heading}</div><span class="image-label">${zh ? "示意圖" : "Illustrative image"}</span></section>`;
@@ -111,8 +111,8 @@ function articlePage(article) {
   const updatedDate = article.updated_at.slice(0, 10);
   const aboutHref = `../../../${zh ? "zh-TW/" : ""}about/`;
   const byline = zh
-    ? `<p class="article-byline"><a href="${aboutHref}">InfraGraph Asia 編輯團隊</a><span aria-hidden="true">·</span><span>發布於 <time datetime="${escapeHtml(publishedDate)}">${escapeHtml(formatDate(publishedDate, article.locale))}</time></span><span aria-hidden="true">·</span><span>更新於 <time datetime="${escapeHtml(updatedDate)}">${escapeHtml(formatDate(updatedDate, article.locale))}</time></span></p>`
-    : `<p class="article-byline"><a href="${aboutHref}">InfraGraph Asia Editorial Team</a><span aria-hidden="true">·</span><span>Published <time datetime="${escapeHtml(publishedDate)}">${escapeHtml(formatDate(publishedDate, article.locale))}</time></span><span aria-hidden="true">·</span><span>Updated <time datetime="${escapeHtml(updatedDate)}">${escapeHtml(formatDate(updatedDate, article.locale))}</time></span></p>`;
+    ? `<p class="article-byline"><a href="${aboutHref}">InfraGraph Asia 編輯團隊</a><span class="byline-item">發布於 <time datetime="${escapeHtml(publishedDate)}">${escapeHtml(formatDate(publishedDate, article.locale))}</time></span><span class="byline-item">更新於 <time datetime="${escapeHtml(updatedDate)}">${escapeHtml(formatDate(updatedDate, article.locale))}</time></span></p>`
+    : `<p class="article-byline"><a href="${aboutHref}">InfraGraph Asia Editorial Team</a><span class="byline-item">Published <time datetime="${escapeHtml(publishedDate)}">${escapeHtml(formatDate(publishedDate, article.locale))}</time></span><span class="byline-item">Updated <time datetime="${escapeHtml(updatedDate)}">${escapeHtml(formatDate(updatedDate, article.locale))}</time></span></p>`;
   const body = `  <a class="skip-link" href="#article">${zh ? "前往文章" : "Skip to article"}</a>
   ${header(article.locale, "../../../", { type: "article", slug: article.slug })}
   <main>
@@ -159,13 +159,13 @@ function articleCard(article, prefix) {
     : `${sourceCount} ${sourceCount === 1 ? "source" : "sources"}`;
   return `<article class="article-card" data-sector="${config.key}" data-country="${escapeHtml(rawCountry)}">
     <div class="article-card-top">
-      <div class="article-meta">
+      <div class="article-card-primary">
         <span class="sector-pill sector-pill--${config.key}">${escapeHtml(config.labels[article.locale])}</span>
-        <span class="topic">${escapeHtml(topic)}</span>
-        <span class="meta-dot" aria-hidden="true">·</span>
-        <span>${escapeHtml(country)}</span>
-        <span class="meta-dot" aria-hidden="true">·</span>
-        <time datetime="${article.event_date}">${escapeHtml(formatDate(article.event_date, article.locale))}</time>
+        <div class="article-meta">
+          <span class="topic">${escapeHtml(topic)}</span>
+          <span class="meta-item">${escapeHtml(country)}</span>
+          <time class="meta-item" datetime="${article.event_date}">${escapeHtml(formatDate(article.event_date, article.locale))}</time>
+        </div>
       </div>
       <div class="article-evidence">
         <span class="source-pill">${escapeHtml(sourceLabel)}</span>
@@ -173,7 +173,7 @@ function articleCard(article, prefix) {
       </div>
     </div>
     <h3><a href="${prefix}news/${article.locale}/${article.slug}/">${escapeHtml(bindUnits(article.title))}</a></h3>
-    <p>${escapeHtml(article.summary)}</p>
+    <p>${escapeHtml(bindUnits(article.summary))}</p>
   </article>`;
 }
 
@@ -244,6 +244,10 @@ function homepage(locale) {
   const isFeatured = Boolean(lead && lead !== sorted[0]);
   const config = lead && sectorConfig[lead.sector];
   const sources = new Set(sorted.flatMap((article) => article.source_urls)).size;
+  const latestUpdated = sorted
+    .map((article) => article.updated_at.slice(0, 10))
+    .sort()
+    .at(-1);
   const sectorItems = Object.entries(sectorConfig).map(([name, item]) => {
     const count = sorted.filter((article) => article.sector === name).length;
     return { ...item, name, label: item.labels[locale], count };
@@ -263,14 +267,20 @@ function homepage(locale) {
   ${header(locale, prefix, { type: "home" })}
   <main>
     ${lead ? `<section class="hero" style="background-image: url('${prefix}assets/${config.image}')" aria-labelledby="lead-title"><div class="hero-content">
-      <p class="eyebrow">${isFeatured ? `<span class="featured-badge">${zh ? "精選報導" : "Featured"}</span>` : ""}<span>${escapeHtml(localize(lead.news_topic, "topic", locale))}</span><span aria-hidden="true">·</span><span>${escapeHtml(localize(lead.countries[0], "country", locale))}</span><span aria-hidden="true">·</span><time datetime="${lead.event_date}">${escapeHtml(formatDate(lead.event_date, locale))}</time></p>
+      <p class="eyebrow">${isFeatured ? `<span class="featured-badge">${zh ? "精選報導" : "Featured"}</span>` : ""}<span class="eyebrow-item">${escapeHtml(localize(lead.news_topic, "topic", locale))}</span><span class="eyebrow-item">${escapeHtml(localize(lead.countries[0], "country", locale))}</span><time class="eyebrow-item" datetime="${lead.event_date}">${escapeHtml(formatDate(lead.event_date, locale))}</time></p>
       <h1 id="lead-title">${escapeHtml(bindUnits(lead.title))}</h1>
-      <p class="hero-dek">${escapeHtml(lead.summary)}</p>
+      <p class="hero-dek">${escapeHtml(bindUnits(lead.summary))}</p>
       <a class="hero-link" href="${prefix}news/${locale}/${lead.slug}/">${zh ? "閱讀已驗證事件" : "Read verified event"} <span aria-hidden="true">→</span></a>
     </div><span class="image-label">${zh ? "示意圖" : "Illustrative image"}</span></section>` : ""}
-    <section class="coverage-strip" aria-label="${zh ? "資料範圍" : "Coverage scope"}"><div class="section-inner">
-      <span class="coverage-label">${zh ? "基礎建設資料庫" : "Coverage database"}</span>
-      <div class="coverage-list">${sectorItems.map((item) => `<button class="coverage-chip" type="button" data-strip-sector="${item.key}">${escapeHtml(item.label)} <span class="chip-count">${item.count}</span></button>`).join("")}</div>
+    <section class="scope-strip" aria-label="${zh ? "資料庫摘要" : "Database provenance"}"><div class="section-inner">
+      <p class="scope-summary">
+        <span class="scope-label">${zh ? "已驗證情報資料庫" : "Verified intelligence"}</span>
+        <span class="scope-stat">${zh ? `${sorted.length} 筆事件` : `${sorted.length} events`}</span>
+        <span class="scope-stat">${zh ? `${sources} 筆公開來源` : `${sources} public sources`}</span>
+        <span class="scope-stat">${zh ? `${countries.length} 個亞太市場` : `${countries.length} APAC markets`}</span>
+        ${latestUpdated ? `<span class="scope-stat">${zh ? `最近更新 ${formatDate(latestUpdated, locale)}` : `Updated ${formatDate(latestUpdated, locale)}`}</span>` : ""}
+      </p>
+      <a class="scope-link" href="${methodologyHref}">${zh ? "查證方法 →" : "Methodology →"}</a>
     </div></section>
     <section class="news-section" id="latest"><div class="section-inner">
       <div class="section-heading">
@@ -282,7 +292,7 @@ function homepage(locale) {
       <div class="filter-panel">
         <div class="filter-bar">
           <label class="search-wrap"><span class="sr-only">${zh ? "搜尋報導" : "Search coverage"}</span><input class="search-field" type="search" data-search placeholder="${zh ? "搜尋專案、公司、國家或 Event ID" : "Search project, company or Event ID"}"></label>
-          <label class="country-wrap"><span class="sr-only">${zh ? "依國家篩選" : "Filter by market"}</span><select class="country-select" data-country-filter aria-label="${zh ? "依國家或市場篩選" : "Filter by market"}"><option value="all">${zh ? `所有市場（${countries.length}）` : `All markets (${countries.length})`}</option>${countries.map((c) => `<option value="${escapeHtml(c.raw)}">${escapeHtml(c.label)} (${c.count})</option>`).join("")}</select></label>
+          <label class="country-wrap"><span class="sr-only">${zh ? "依國家或市場篩選" : "Filter by market"}</span><select class="country-select" data-country-filter><option value="all">${zh ? `所有市場 (${countries.length})` : `All markets (${countries.length})`}</option>${countries.map((c) => `<option value="${escapeHtml(c.raw)}">${escapeHtml(c.label)} (${c.count})</option>`).join("")}</select></label>
         </div>
         <div class="filter-secondary">
           <div class="filter-buttons" role="group" aria-label="${zh ? "依產業篩選" : "Filter by sector"}">
@@ -302,7 +312,8 @@ function homepage(locale) {
             <button class="empty-reset" type="button" data-empty-reset>${zh ? "重設所有篩選條件" : "Reset all filters"}</button>
           </div>
         </div>
-        <aside class="metrics" aria-label="${zh ? "資料庫摘要與查證統計" : "Database summary and verification metrics"}">
+        <aside class="metrics" aria-label="${zh ? "全站資料庫總覽與查證統計" : "Database totals and verification overview"}">
+          <p class="metrics-caption">${zh ? "全站資料庫總覽" : "Database totals"}</p>
           <div class="metrics-kpis">
             <div class="metric"><strong>${sorted.length}</strong><span>${zh ? "筆已驗證事件" : "verified events"}</span></div>
             <div class="metric"><strong>${sources}</strong><span>${zh ? "筆公開來源" : "source records"}</span></div>
@@ -310,7 +321,7 @@ function homepage(locale) {
           </div>
           <div class="sector-breakdown">
             <h3>${zh ? "產業分布" : "Coverage by sector"}</h3>
-            <ul class="breakdown-list">${sectorItems.map((item) => `<li><button class="breakdown-row" type="button" data-strip-sector="${item.key}"><span class="breakdown-label">${escapeHtml(item.label)}</span><span class="breakdown-bar" aria-hidden="true"><span class="breakdown-fill breakdown-fill--${item.key}" style="width: ${Math.round((item.count / maxSectorCount) * 100)}%"></span></span><strong class="breakdown-value">${item.count}</strong></button></li>`).join("")}</ul>
+            <ul class="breakdown-list">${sectorItems.map((item) => `<li><button class="breakdown-row" type="button" data-breakdown-sector="${item.key}" aria-pressed="false"><span class="breakdown-label">${escapeHtml(item.label)}</span><span class="breakdown-bar" aria-hidden="true"><span class="breakdown-fill breakdown-fill--${item.key}" style="width: ${Math.round((item.count / maxSectorCount) * 100)}%"></span></span><strong class="breakdown-value">${item.count}</strong></button></li>`).join("")}</ul>
           </div>
           <div class="method-note">
             <h3>${zh ? "證據優先" : "Evidence first"}</h3>

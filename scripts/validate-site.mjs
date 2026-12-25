@@ -64,9 +64,15 @@ for (const file of publicFiles.filter((item) => /\.(?:html|xml|txt|js|css|md|jso
 
 for (const file of publicFiles.filter((item) => item.endsWith(".html"))) {
   const html = await fs.readFile(file, "utf8");
+  const ids = new Set(Array.from(html.matchAll(/\bid="([^"]+)"/g), (m) => m[1]));
   for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const target = match[1];
-    if (/^(?:https?:|mailto:|#)/.test(target)) continue;
+    if (/^(?:https?:|mailto:)/.test(target)) continue;
+    if (target.startsWith("#")) {
+      const fragment = target.slice(1);
+      if (fragment && !ids.has(fragment)) errors.push(`${path.relative(ROOT, file)}: broken in-page anchor ${target}`);
+      continue;
+    }
     const cleanTarget = target.split(/[?#]/)[0];
     let resolved = path.resolve(path.dirname(file), cleanTarget);
     if (cleanTarget.endsWith("/")) resolved = path.join(resolved, "index.html");

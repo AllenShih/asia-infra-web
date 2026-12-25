@@ -1,6 +1,6 @@
 const buttons = Array.from(document.querySelectorAll("[data-filter]"));
 const navSectorLinks = Array.from(document.querySelectorAll("[data-nav-sector]"));
-const stripTriggers = Array.from(document.querySelectorAll("[data-strip-sector]"));
+const breakdownTriggers = Array.from(document.querySelectorAll("[data-breakdown-sector]"));
 const cards = Array.from(document.querySelectorAll(".article-card[data-sector]"));
 const search = document.querySelector("[data-search]");
 const countrySelect = document.querySelector("[data-country-filter]");
@@ -17,6 +17,10 @@ const validCountries = new Set(
 let activeSector = "all";
 let activeCountry = "all";
 
+function scrollBehavior() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+}
+
 function syncUrl() {
   const url = new URL(window.location.href);
   if (activeSector !== "all") url.searchParams.set("sector", activeSector);
@@ -29,22 +33,38 @@ function syncUrl() {
   window.history.replaceState(null, "", url.pathname + url.search + url.hash);
 }
 
-function updateControls() {
+function updateControls(query) {
+  const countsBySector = { all: 0 };
+  cards.forEach((card) => {
+    const matchesCountry = activeCountry === "all" || card.dataset.country === activeCountry;
+    const matchesQuery = !query || card.textContent.toLowerCase().includes(query);
+    if (matchesCountry && matchesQuery) {
+      countsBySector.all += 1;
+      countsBySector[card.dataset.sector] = (countsBySector[card.dataset.sector] || 0) + 1;
+    }
+  });
+
   buttons.forEach((item) => {
-    const active = item.dataset.filter === activeSector;
+    const key = item.dataset.filter;
+    const active = key === activeSector;
+    item.classList.toggle("is-active", active);
+    item.setAttribute("aria-pressed", active ? "true" : "false");
+    const badge = item.querySelector(".btn-count");
+    if (badge) badge.textContent = String(countsBySector[key] || 0);
+  });
+
+  breakdownTriggers.forEach((item) => {
+    const active = item.dataset.breakdownSector === activeSector;
     item.classList.toggle("is-active", active);
     item.setAttribute("aria-pressed", active ? "true" : "false");
   });
-  stripTriggers.forEach((item) => {
-    const active = item.dataset.stripSector === activeSector;
-    item.classList.toggle("is-active", active);
-    item.setAttribute("aria-pressed", active ? "true" : "false");
-  });
+
   navSectorLinks.forEach((link) => {
     const active = link.dataset.navSector === activeSector;
     if (active) link.setAttribute("aria-current", "true");
     else link.removeAttribute("aria-current");
   });
+
   if (countrySelect && countrySelect.value !== activeCountry) {
     countrySelect.value = activeCountry;
   }
@@ -78,15 +98,19 @@ function applyFilters({ pushUrl = true } = {}) {
     if (btn.hasAttribute("data-reset")) btn.hidden = !isFiltered;
   });
 
-  updateControls();
+  updateControls(query);
   if (pushUrl) syncUrl();
 }
 
-function selectSector(sector, { scroll = false } = {}) {
+function selectSector(sector, { scroll = false, clearOther = false } = {}) {
   activeSector = validSectors.has(sector) ? sector : "all";
+  if (clearOther) {
+    activeCountry = "all";
+    if (search) search.value = "";
+  }
   applyFilters();
   if (scroll && latestSection) {
-    latestSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    latestSection.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
   }
 }
 
@@ -101,10 +125,10 @@ buttons.forEach((button) => {
   button.addEventListener("click", () => selectSector(button.dataset.filter));
 });
 
-stripTriggers.forEach((trigger) => {
+breakdownTriggers.forEach((trigger) => {
   trigger.addEventListener("click", () => {
-    const target = trigger.dataset.stripSector;
-    selectSector(activeSector === target ? "all" : target, { scroll: true });
+    const target = trigger.dataset.breakdownSector;
+    selectSector(activeSector === target ? "all" : target);
   });
 });
 
@@ -112,7 +136,7 @@ navSectorLinks.forEach((link) => {
   link.addEventListener("click", (event) => {
     if (!latestSection) return;
     event.preventDefault();
-    selectSector(link.dataset.navSector, { scroll: true });
+    selectSector(link.dataset.navSector, { scroll: true, clearOther: true });
   });
 });
 
