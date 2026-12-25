@@ -40,6 +40,7 @@ const translations = {
     "Financing & Investment": "融資與投資",
     "Grid & Interconnection": "電網與併網",
     "Contracts & Supply Chain": "合約與供應鏈",
+    "Policy & Regulation": "政策與監管",
     Technology: "科技"
   },
   country: {

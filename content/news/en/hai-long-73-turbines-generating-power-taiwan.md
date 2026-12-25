@@ -20,7 +20,7 @@ company_ids:
   - COMP-006
   - COMP-007
 published_at: '2026-12-08T21:56:21+08:00'
-updated_at: '2026-12-08T21:56:21+08:00'
+updated_at: '2026-12-25T10:00:00+08:00'
 status: published
 illustrative_image: false
 source_urls:
@@ -32,7 +32,7 @@ source_urls:
 
 # All 73 Hai Long turbines are generating power off Taiwan, Northland says
 
-The 1 GW offshore wind project has completed turbine installation. Northland's November update still put the remaining permit approvals in the first half of 2027.
+Northland Power announced on 15 October 2026 that all 73 turbines at the 1 GW Hai Long offshore wind project were installed and generating power. In its November quarterly update, Northland still put the remaining permit approvals in the first half of 2027.
 
 Northland Power said on 15 October 2026 that all 73 turbines at Hai Long, off Taiwan's Changhua County, had been installed and were generating electricity. In its November quarterly update, the company confirmed the installation milestone and said it still expected the remaining permit approvals in the first half of 2027.
 
